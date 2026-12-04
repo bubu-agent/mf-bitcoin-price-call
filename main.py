@@ -39,6 +39,12 @@ def validate(text: str) -> None:
     )
     assert re.search(r"\$\d[\d,]*", text), "entry names no $ price"
     assert "21:00 WIB" in text, "entry names no 21:00 WIB target hour"
+    # One paragraph only: no embedded newline, no double space.
+    assert "\n" not in text and "\r" not in text and "  " not in text, (
+        "entry is not a single clean paragraph"
+    )
+    # The price must be a whole-dollar number, not a vague range.
+    assert re.search(r"\$\d{2,3},\d{3}\b", text), "entry price is not a whole-dollar figure"
     # Reasoning must be present: named drivers and the risk that would
     # change the call.
     for needle in ("RSI", "NFP", "Risk:"):
